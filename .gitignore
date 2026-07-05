@@ -1,0 +1,3 @@
+build/
+.typst-packages/
+.DS_Store

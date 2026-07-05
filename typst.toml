@@ -1,0 +1,12 @@
+[package]
+name = "math-press"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Isaac Fei"]
+license = "MIT"
+description = "Mathematics textbook layout with theorem environments, index, and probability notation."
+compiler = "0.14.0"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
