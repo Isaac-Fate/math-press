@@ -2,13 +2,15 @@
 
 TITLE      := $(shell tr -d '\n' < src/title.txt)
 PDF        := build/$(TITLE).pdf
-MATH_PRESS := $(abspath ../math-press)
+MATH_PRESS := $(abspath vendor/math-press)
 
 export TYPST_PACKAGE_PATH := $(MATH_PRESS)/.typst-packages
 
 .PHONY: pdf watch clean setup
 
 setup:
+	@test -f $(MATH_PRESS)/typst.toml || \
+	  (echo "Run: git submodule update --init --recursive" >&2; exit 1)
 	@mkdir -p $(MATH_PRESS)/.typst-packages/local/math-press
 	@ln -sfn $(MATH_PRESS) $(MATH_PRESS)/.typst-packages/local/math-press/0.1.0
 
